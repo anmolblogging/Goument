@@ -53,6 +53,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Hampers pages are removed for now: send old links (incl. search results) to the catalogue.
+      // Temporary (307) so the URLs can be brought back later.
+      { source: '/hampers', destination: '/collections', permanent: false },
+      { source: '/hampers/:path*', destination: '/collections', permanent: false },
       {
         source: '/collections',
         has: [

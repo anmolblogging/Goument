@@ -19,7 +19,6 @@ import { useSilentTelemetry } from '@/hooks/useSilentTelemetry';
 
 /* ── The Gourmet Gifts Nav Links (Single-Word Concise) ── */
 const GOURMET_NAV_LINKS = [
-  { label: 'Hampers', href: '/hampers' },
   { label: 'Catalogue', href: '/collections' },
   { label: 'Occasions', href: '/occasions' },
   { label: 'Contact', href: '/contact' },
@@ -66,7 +65,6 @@ export const ResponsiveShell: React.FC<{ children: React.ReactNode }> = ({ child
 
   const isGourmetRoute = 
     pathname === '/' || 
-    pathname.startsWith('/hampers') ||
     pathname.startsWith('/gourmet-gifts') || 
     pathname.startsWith('/gift-boxing') || 
     pathname.startsWith('/collections') ||

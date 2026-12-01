@@ -1,3 +1,7 @@
+## 2026-12-02 — Remove hampers pages
+
+Hampers listing and all hamper product pages removed from the site, menu and sitemap; old /hampers links redirect temporarily to the catalogue. Restorable from tag backup-hampers-2026-12-02.
+
 ## 2026-11-26 — Occasions page product cards
 
 Occasions page switched to product-style cards (image top, details below), 4 per row on desktop.

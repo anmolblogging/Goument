@@ -1,3 +1,7 @@
+## 2026-12-02 — Hide hampers e-commerce for now (DEC-006)
+
+Status: ACCEPTED. Reason: user/client does not need the hampers section for now. Decision: remove /hampers and /hampers/<slug> pages and all links; temporary (307) redirect of old URLs to /collections so existing links and search results land somewhere useful while keeping the option to restore. Affected: frontend_appview routes, menu, sitemap, page gate, next.config redirects. Restore: `git checkout backup-hampers-2026-12-02 -- frontend_appview/src/app/hampers frontend_appview/src/features/hampers frontend_appview/src/data/hampersEcomData.ts`, then revert the menu/sitemap/gate/redirect edits from this change.
+
 ## 2026-11-25 — Keep the public site static; archive commerce code (DEC-005)
 
 Status: ACCEPTED. Reason: user wants the website to stay a static/enquiry site for now, with possible ecommerce later; unused apps added clutter, extra Vercel builds and dependency-audit noise. Decision: remove `B2C/`, `backend/`, `frontend_responsive/`, `scripts/` from `main`; preserve them on branch `backup/full-site-2026-11-25` / tag `backup-full-site-2026-11-25`. Affected systems: repository layout and any Vercel project rooted at a removed folder (its builds from `main` will fail; existing deployments stay as they are). Not changed: frontend_appview source, routes, enquiry flow, assets. Earlier decisions about the removed apps are historical, not SUPERSEDED in content; they apply again if the backup is restored.

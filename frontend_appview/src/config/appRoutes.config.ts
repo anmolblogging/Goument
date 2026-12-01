@@ -154,7 +154,7 @@ export const PAGE_ROUTES_CONFIG: Record<string, PageRouteItem> = {
     name: 'Curated Hampers E-Commerce',
     path: '/hampers',
     description: 'Curated and customizable luxury gift hampers, festive suites, and scale-based gifts.',
-    enabled: true,
+    enabled: false, // Removed 2026-12-02 (not needed for now); restore from tag backup-hampers-2026-12-02
   },
   CONTACT: {
     id: 'contact',
@@ -393,7 +393,6 @@ export function isPageRouteActive(pathname: string): boolean {
   // Active whitelist requested by the user
   const activeWhitelist = new Set([
     '/',
-    '/hampers',
     '/collections',
     '/occasions',
     '/contact',
@@ -425,11 +424,6 @@ export function isPageRouteActive(pathname: string): boolean {
   ]);
 
   if (activeWhitelist.has(cleanPath)) {
-    return true;
-  }
-
-  // Individual hamper product pages (/hampers/<slug>); unknown slugs 404 in the page itself
-  if (/^\/hampers\/[a-z0-9-]+$/.test(cleanPath)) {
     return true;
   }
 

@@ -1,3 +1,7 @@
+## 2026-12-02 — Hampers section removed (for now)
+
+CURRENT / IMPLEMENTED: user asked to remove the hampers listing and product pages for now. Deleted src/app/hampers, src/features/hampers and src/data/hampersEcomData.ts; removed the Hampers menu link, page-gate whitelist entries and sitemap entries (sitemap now 24 URLs); PAGE_ROUTES_CONFIG HAMPERS marked enabled:false. next.config redirects /hampers and /hampers/* to /collections with 307 (temporary). Catalogue data (src/data/hampersData.ts) is unrelated and kept. Restore point: git tag backup-hampers-2026-12-02. VERIFIED locally: tsc, build (49 pages), 7/7 tests, redirects, no page links to /hampers, menu on desktop/phone.
+
 ## 2026-11-26 — Occasions index: product-style cards
 
 CURRENT / IMPLEMENTED: /occasions cards now match HamperCard style (image top 4:4.5, title, 2-line tagline, Explore; stretched link), 2 per row below 1024px and 4 per row above; no fade-in animation on the cards. Supersedes the same-day picture-left layout. VERIFIED locally at 375/768/1440 and card click.
